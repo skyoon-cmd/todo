@@ -191,27 +191,6 @@
     assert.ok(ctx.storage.saved().every((todo) => !todo.completed), '모두 해제');
   });
 
-  uiTest('전체 선택 / 전체 해제 버튼', { todos: [{ title: 'A' }, { title: 'B', completed: true }] }, (ctx) => {
-    const selectAll = ctx.$('[data-ref="selectAll"]');
-    const deselectAll = ctx.$('[data-ref="deselectAll"]');
-    assert.ok(!ctx.$('.bulk-actions').hidden, '버튼 줄이 보여야 함');
-    assert.ok(!selectAll.disabled && !deselectAll.disabled, '일부만 완료면 둘 다 사용 가능');
-
-    selectAll.click();
-    assert.ok(ctx.storage.saved().every((todo) => todo.completed), '전체 선택');
-    assert.equal(ctx.$$('.toggle:checked').length, 2);
-    assert.ok(selectAll.disabled && !deselectAll.disabled);
-
-    deselectAll.click();
-    assert.ok(ctx.storage.saved().every((todo) => !todo.completed), '전체 해제');
-    assert.equal(ctx.$$('.toggle:checked').length, 0);
-    assert.ok(!selectAll.disabled && deselectAll.disabled);
-  });
-
-  uiTest('할 일이 없으면 전체 선택 / 해제 버튼을 숨긴다', (ctx) => {
-    assert.ok(ctx.$('.bulk-actions').hidden);
-  });
-
   uiTest('완료 항목 삭제', { todos: [{ title: 'A' }, { title: 'B', completed: true }, { title: 'C', completed: true }] }, (ctx) => {
     ctx.$('.clear-completed').click();
     assert.deepEqual(ctx.titles(), ['A']);

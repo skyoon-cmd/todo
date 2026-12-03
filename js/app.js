@@ -45,6 +45,10 @@
         <button type="submit" class="add-button">추가</button>
       </form>
       <p class="notice" data-ref="notice" role="status" hidden></p>
+      <div class="bulk-actions" data-ref="bulk" hidden>
+        <button type="button" class="bulk-button" data-ref="selectAll" title="모든 할 일을 완료로 표시">전체 선택</button>
+        <button type="button" class="bulk-button" data-ref="deselectAll" title="모든 할 일의 완료 표시를 해제">전체 해제</button>
+      </div>
       <ul class="todo-list" data-ref="list"></ul>
       <p class="empty" data-ref="empty" hidden></p>
       <footer class="footer" data-ref="footer" hidden>
@@ -220,6 +224,10 @@
         els.toggleAll.disabled = total === 0;
         els.toggleAll.checked = total > 0 && active === 0;
 
+        els.bulk.hidden = total === 0;
+        els.selectAll.disabled = active === 0;
+        els.deselectAll.disabled = completed === 0;
+
         els.footer.hidden = total === 0;
         els.count.textContent = `남은 할 일 ${active}개`;
         els.clear.hidden = completed === 0;
@@ -340,6 +348,13 @@
       setTodos(Store.setAllCompleted(state.todos, els.toggleAll.checked));
     }
 
+    /** 전체 선택(completed=true) / 전체 해제(false). 누른 버튼은 비활성화되므로 반대 버튼으로 포커스를 옮긴다. */
+    function setAll(completed) {
+      setTodos(Store.setAllCompleted(state.todos, completed));
+      const other = completed ? els.deselectAll : els.selectAll;
+      if (root.contains(document.activeElement) && document.activeElement.disabled && !other.disabled) other.focus();
+    }
+
     function onClearCompleted() {
       focusRequest = { role: 'input' };
       setTodos(Store.clearCompleted(state.todos));
@@ -409,6 +424,8 @@
 
     els.form.addEventListener('submit', onSubmit);
     els.toggleAll.addEventListener('change', onToggleAll);
+    els.selectAll.addEventListener('click', () => setAll(true));
+    els.deselectAll.addEventListener('click', () => setAll(false));
     els.clear.addEventListener('click', onClearCompleted);
     els.filters.addEventListener('click', onFilterClick);
     els.list.addEventListener('change', onListChange);

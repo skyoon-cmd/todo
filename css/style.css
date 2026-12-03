@@ -11,6 +11,8 @@
   --accent: #4c56d6;
   --accent-soft: #eceefe;
   --on-accent: #ffffff;
+  --add: #d6336c;
+  --on-add: #ffffff;
   --danger: #d43d3d;
   --danger-soft: #fdeeee;
   --warn-text: #7a5200;
@@ -34,6 +36,8 @@
     --accent: #8f98ff;
     --accent-soft: #262b4a;
     --on-accent: #0e1016;
+    --add: #ff8fb8;
+    --on-add: #0e1016;
     --danger: #ff7272;
     --danger-soft: #3a1f24;
     --warn-text: #ffd27a;
@@ -229,8 +233,8 @@ input {
   padding: 8px 16px;
   border: 0;
   border-radius: 10px;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--add);
+  color: var(--on-add);
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
@@ -252,6 +256,36 @@ input {
   background: var(--warn-bg);
   color: var(--warn-text);
   font-size: 0.875rem;
+}
+
+/* 전체 선택 / 전체 해제 */
+.bulk-actions {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px 8px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.bulk-button {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+}
+
+.bulk-button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.bulk-button:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 /* ========== 목록 ========== */

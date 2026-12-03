@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>할 일 앱 테스트</title>
+  <style>
+    body { margin: 32px; font: 15px/1.6 -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; }
+    #summary { font-size: 1.25rem; font-weight: 700; }
+    [data-result="pass"] #summary { color: #1a7f37; }
+    [data-result="fail"] #summary { color: #cf222e; }
+    #results { padding-left: 0; list-style: none; }
+    .pass { color: #1a7f37; }
+    .fail { color: #cf222e; font-weight: 600; }
+    /* 포커스가 동작하도록 숨기지 않고 화면 밖에 둔다. */
+    #fixture { position: absolute; top: 0; left: -10000px; width: 560px; }
+  </style>
+</head>
+<body>
+  <h1>할 일 앱 테스트</h1>
+  <p id="summary">실행 중…</p>
+  <ol id="results"></ol>
+  <div id="fixture"></div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="harness.js"></script>
+  <script src="store.test.js"></script>
+  <script src="app.test.js"></script>
+  <script>runTests();</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="설치 없이 브라우저에서 바로 쓰는 할 일 관리 앱">
+  <title>할 일</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234c56d6'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app" class="app"></main>
+  <noscript><p class="app">이 앱을 사용하려면 JavaScript를 켜 주세요.</p></noscript>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    TodoApp.create(document.getElementById('app'), { autofocus: true });
+  </script>
+</body>
+</html>
